@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard penjualan dan margin kotor TokoKita.">
+  <title>Dashboard Informasi TokoKita</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">▥</span>TokoKita</span><span class="source-tag">ANALITIK PENJUALAN</span></div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">RINGKASAN KINERJA TOKO</span>
+      <h1 id="page-title">Dashboard Informasi <strong>TokoKita</strong></h1>
+      <p>Telusuri tren penjualan, kontributor utama, dan margin kotor dalam satu tampilan.</p>
+    </section>
+    <section class="filters" aria-label="Filter periode">
+      <div><span class="eyebrow">PERIODE LAPORAN</span><p id="coverage" aria-live="polite">Memuat data…</p></div>
+      <div class="filter-actions">
+        <div id="custom-range" hidden>
+          <label>Dari <input id="start" type="date"></label>
+          <label>Sampai <input id="end" type="date"></label>
+        </div>
+        <label class="sr-only" for="period">Pilih periode</label>
+        <select id="period" disabled>
+          <option value="all">Semua Periode</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="custom">Rentang Tanggal</option>
+        </select>
+      </div>
+    </section>
+    <p id="status" role="status" hidden></p>
+    <section class="kpis" aria-label="Ringkasan kinerja">
+      <article class="kpi"><span class="kpi-label">Omzet</span><strong id="revenue">—</strong><span>Total nilai penjualan</span></article>
+      <article class="kpi"><span class="kpi-label">Nilai Pembelian</span><strong id="cost">—</strong><span>Total biaya barang tercatat</span></article>
+      <article class="kpi"><span class="kpi-label">Estimasi Laba Kotor</span><strong id="profit">—</strong><span>Omzet dikurangi pembelian</span></article>
+      <article class="kpi featured"><span class="kpi-label">Margin Kotor</span><strong id="margin">—</strong><span>Laba kotor ÷ omzet</span></article>
+    </section>
+    <section class="panel" aria-labelledby="trend-title">
+      <div class="panel-head">
+        <div><span class="eyebrow">01 / TREN</span><h2 id="trend-title">Tren Penjualan Bulanan</h2><p>Perubahan nilai penjualan dari bulan ke bulan.</p></div>
+        <div class="segments" aria-label="Metrik tren">
+          <button type="button" data-metric="revenue" aria-pressed="true">Omzet</button>
+          <button type="button" data-metric="profit" aria-pressed="false">Laba Kotor</button>
+        </div>
+      </div>
+      <div id="trend" class="chart"></div>
+      <p id="trend-note" class="chart-note" hidden></p>
+    </section>
+    <div class="section-heading"><span class="eyebrow">02 / KONTRIBUTOR</span><h2>Peringkat Penjualan</h2><p>Empat kontributor dengan omzet tertinggi di setiap kelompok.</p></div>
+    <section class="rank-grid" aria-label="Peringkat penjualan">
+      <article class="panel rank-panel"><h3>Top 4 Kategori</h3><ol id="category"></ol></article>
+      <article class="panel rank-panel"><h3>Top 4 Kota</h3><ol id="city"></ol></article>
+      <article class="panel rank-panel"><h3>Top 4 Produk</h3><ol id="product"></ol></article>
+    </section>
+    <section class="panel" aria-labelledby="scatter-title">
+      <div class="panel-head"><div><span class="eyebrow">03 / PROFITABILITAS</span><h2 id="scatter-title">Omzet vs Margin per Kategori</h2><p>Setiap titik mewakili satu kategori. Garis putus-putus menandai margin gabungan.</p></div></div>
+      <div id="scatter" class="chart"></div>
+      <p id="scatter-note" class="chart-note" hidden></p>
+    </section>
+    <footer><span>Sumber: Tokokita.xlsx · Sheet Toko</span><span>Estimasi laba kotor bukan laba bersih.</span></footer>
+  </main>
+</body>
+</html>
